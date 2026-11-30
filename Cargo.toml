@@ -1,0 +1,24 @@
+[package]
+name = "sigmaos_seccomp"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS component: seccomp syscall filter management"
+
+[lib]
+name = "sigmaos_seccomp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-seccomp"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+dirs = "5.0"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1.0"
+
+[dev-dependencies]
+tempfile = "3"

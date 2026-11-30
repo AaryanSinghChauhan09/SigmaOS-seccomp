@@ -1,0 +1,9 @@
+[component]
+name = "seccomp"
+description = "Seccomp syscall filter profile management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "security"
+provides = ["seccomp-profiles", "syscall-filters"]
+depends = []
+entrypoint = "sigmaos-seccomp"
