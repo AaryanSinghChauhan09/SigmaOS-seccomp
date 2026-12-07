@@ -1,6 +1,4 @@
-use sigmaos_seccomp::{
-    ArgMatch, ArgOp, DefaultAction, RuleAction, SeccompManager, SeccompProfile, SyscallRule,
-};
+use sigmaos_seccomp::{DefaultAction, RuleAction, SeccompManager, SeccompProfile, SyscallRule};
 use std::path::PathBuf;
 use std::process;
 
