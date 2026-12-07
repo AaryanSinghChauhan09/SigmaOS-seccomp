@@ -138,9 +138,15 @@ pub struct SeccompProfile {
 
 impl SeccompProfile {
     /// Creates a new profile.
-    pub fn new(name: String, arch: String, default_action: DefaultAction) -> Result<Self, SeccompError> {
+    pub fn new(
+        name: String,
+        arch: String,
+        default_action: DefaultAction,
+    ) -> Result<Self, SeccompError> {
         if name.is_empty() || arch.is_empty() {
-            return Err(SeccompError::InvalidProfile("name and arch required".into()));
+            return Err(SeccompError::InvalidProfile(
+                "name and arch required".into(),
+            ));
         }
         let now = Utc::now();
         Ok(Self {
@@ -259,7 +265,12 @@ impl SeccompManager {
             }
         }
 
-        Ok(Self { profiles, processes, enabled, state_path })
+        Ok(Self {
+            profiles,
+            processes,
+            enabled,
+            state_path,
+        })
     }
 
     /// Persists state to disk.
@@ -348,8 +359,13 @@ mod tests {
 
     #[test]
     fn test_profile_validation() {
-        assert!(SeccompProfile::new("".to_string(), "x86_64".to_string(), DefaultAction::Allow).is_err());
-        assert!(SeccompProfile::new("n".to_string(), "".to_string(), DefaultAction::Allow).is_err());
+        assert!(
+            SeccompProfile::new("".to_string(), "x86_64".to_string(), DefaultAction::Allow)
+                .is_err()
+        );
+        assert!(
+            SeccompProfile::new("n".to_string(), "".to_string(), DefaultAction::Allow).is_err()
+        );
     }
 
     #[test]
@@ -408,8 +424,16 @@ mod tests {
     #[test]
     fn test_remove_syscall() {
         let mut p = profile();
-        p.add_rule(SyscallRule { syscall_nr: 1, action: RuleAction::Allow, arg_matches: vec![] });
-        p.add_rule(SyscallRule { syscall_nr: 2, action: RuleAction::Allow, arg_matches: vec![] });
+        p.add_rule(SyscallRule {
+            syscall_nr: 1,
+            action: RuleAction::Allow,
+            arg_matches: vec![],
+        });
+        p.add_rule(SyscallRule {
+            syscall_nr: 2,
+            action: RuleAction::Allow,
+            arg_matches: vec![],
+        });
         assert_eq!(p.remove_syscall(1), 1);
         assert_eq!(p.rules.len(), 1);
         assert_eq!(p.remove_syscall(999), 0);
@@ -421,7 +445,15 @@ mod tests {
         let path = temp_dir.path().join("seccomp.json");
         let mut mgr = SeccompManager::new(path).unwrap();
         mgr.add_profile(profile()).unwrap();
-        mgr.add_profile(SeccompProfile::new("strict".to_string(), "x86_64".to_string(), DefaultAction::Kill).unwrap()).unwrap();
+        mgr.add_profile(
+            SeccompProfile::new(
+                "strict".to_string(),
+                "x86_64".to_string(),
+                DefaultAction::Kill,
+            )
+            .unwrap(),
+        )
+        .unwrap();
         assert_eq!(mgr.list_profiles().len(), 2);
         assert!(mgr.get_profile("default").is_some());
     }
@@ -457,7 +489,12 @@ mod tests {
         p.add_rule(SyscallRule {
             syscall_nr: 10,
             action: RuleAction::Allow,
-            arg_matches: vec![ArgMatch { arg_index: 0, op: ArgOp::Eq, value: 5, value_size: 8 }],
+            arg_matches: vec![ArgMatch {
+                arg_index: 0,
+                op: ArgOp::Eq,
+                value: 5,
+                value_size: 8,
+            }],
         });
         p.add_rule(SyscallRule {
             syscall_nr: 10,
@@ -473,7 +510,12 @@ mod tests {
 
     #[test]
     fn test_default_action_kill() {
-        let p = SeccompProfile::new("kill".to_string(), "x86_64".to_string(), DefaultAction::Kill).unwrap();
+        let p = SeccompProfile::new(
+            "kill".to_string(),
+            "x86_64".to_string(),
+            DefaultAction::Kill,
+        )
+        .unwrap();
         assert!(!p.allows(1, &[]));
     }
 }

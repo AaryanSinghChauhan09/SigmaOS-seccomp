@@ -1,4 +1,6 @@
-use sigmaos_seccomp::{ArgMatch, ArgOp, DefaultAction, RuleAction, SeccompManager, SeccompProfile, SyscallRule};
+use sigmaos_seccomp::{
+    ArgMatch, ArgOp, DefaultAction, RuleAction, SeccompManager, SeccompProfile, SyscallRule,
+};
 use std::path::PathBuf;
 use std::process;
 
@@ -25,7 +27,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         eprintln!("Usage: {} <command> [args]", args[0]);
         eprintln!("Commands:");
         eprintln!("  profiles                List profiles");
-        eprintln!("  add <name> <arch> <default>  Create profile (allow|kill|errno|log-allow|log-block)");
+        eprintln!(
+            "  add <name> <arch> <default>  Create profile (allow|kill|errno|log-allow|log-block)"
+        );
         eprintln!("  remove <name>           Remove profile");
         eprintln!("  get <name>              Show profile");
         eprintln!("  allow <name> <nr>       Add allow rule for syscall");
@@ -42,8 +46,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match args[1].as_str() {
         "profiles" => {
             for p in mgr.list_profiles() {
-                println!("{} arch={} default={} rules={} enabled={}",
-                    p.name, p.arch, p.default_action.as_str(), p.rules.len(), p.enabled);
+                println!(
+                    "{} arch={} default={} rules={} enabled={}",
+                    p.name,
+                    p.arch,
+                    p.default_action.as_str(),
+                    p.rules.len(),
+                    p.enabled
+                );
             }
         }
         "add" => {
@@ -51,7 +61,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 eprintln!("Usage: {} add <name> <arch> <default>", args[0]);
                 process::exit(1);
             }
-            let profile = SeccompProfile::new(args[2].clone(), args[3].clone(), parse_default(&args[4]))?;
+            let profile =
+                SeccompProfile::new(args[2].clone(), args[3].clone(), parse_default(&args[4]))?;
             mgr.add_profile(profile)?;
             mgr.save()?;
             println!("Profile added");
@@ -95,7 +106,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 _ => RuleAction::Errno(args[4].parse()?),
             };
             if let Some(p) = mgr.get_profile_mut(&args[2]) {
-                p.add_rule(SyscallRule { syscall_nr: nr, action, arg_matches: vec![] });
+                p.add_rule(SyscallRule {
+                    syscall_nr: nr,
+                    action,
+                    arg_matches: vec![],
+                });
                 mgr.save()?;
                 println!("Rule added");
             } else {
@@ -111,7 +126,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let nr: u32 = args[3].parse()?;
             match mgr.get_profile(&args[2]) {
                 Some(p) => {
-                    println!("{}", if p.allows(nr, &[]) { "allow" } else { "block/errno" });
+                    println!(
+                        "{}",
+                        if p.allows(nr, &[]) {
+                            "allow"
+                        } else {
+                            "block/errno"
+                        }
+                    );
                 }
                 None => {
                     eprintln!("Profile not found");
