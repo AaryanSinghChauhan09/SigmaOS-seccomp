@@ -1,6 +1,6 @@
 ---
 name: sigmaos-seccomp-maintenance
-description: Maintain SigmaOS-seccomp (system): Seccomp syscall filter profile management
+description: "Maintain SigmaOS-seccomp (system): Seccomp syscall filter profile management"
 ---
 
 # SigmaOS-seccomp Maintenance & Parity Skill
