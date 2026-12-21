@@ -29,6 +29,6 @@ sigmaos-seccomp path
 
 ## See Also
 
-- [SigmaOS-process-isolator](https://github.com/AaryanSinghChauhan09/SigmaOS-process-isolator)
+- [SigmaOS-process-isolator](https://github.com/AaryanSinghChauhan09/SigmaOS-session-isolation)
 - [SigmaOS-sandbox](https://github.com/AaryanSinghChauhan09/SigmaOS-sandbox)
 - [SigmaOS-cgroup-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-cgroup-manager)
