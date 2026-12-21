@@ -3,7 +3,7 @@ name = "sigmaos_seccomp"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: seccomp syscall filter management"
+description = "Seccomp syscall filter profile management"
 
 [lib]
 name = "sigmaos_seccomp"
