@@ -7,3 +7,6 @@ category = "security"
 provides = ["seccomp-profiles", "syscall-filters"]
 depends = []
 entrypoint = "sigmaos-seccomp"
+
+[maturity]
+status = "implemented"
