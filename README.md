@@ -29,6 +29,6 @@ sigmaos-seccomp path
 
 ## See Also
 
-- [SigmaOS-process-isolator](https://github.com/AaryanSinghChauhan09/SigmaOS-session-isolation)
-- [SigmaOS-sandbox](https://github.com/AaryanSinghChauhan09/SigmaOS-sandbox)
-- [SigmaOS-cgroup-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-cgroup-manager)
+- [SigmaOS-session-isolation](https://github.com/AaryanSinghChauhan09/SigmaOS-session-isolation) — session isolation
+- [SigmaOS-sandbox](https://github.com/AaryanSinghChauhan09/SigmaOS-sandbox) — SigmaOS sandbox manager
+- [SigmaOS-cgroup-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-cgroup-manager) — cgroup v2 resource control management
