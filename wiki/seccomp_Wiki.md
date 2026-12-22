@@ -6,7 +6,7 @@ Seccomp syscall filter profile management
 
 SigmaOS-seccomp is a SigmaOS component. **Category:** security
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-seccomp`
 
 **Depends on:** (none)
 

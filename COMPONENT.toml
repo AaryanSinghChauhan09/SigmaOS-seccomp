@@ -8,5 +8,9 @@ provides = ["seccomp-profiles", "syscall-filters"]
 depends = []
 entrypoint = "sigmaos-seccomp"
 
+[contract]
+provides = ["sigmaos-seccomp"]
+depends_on = []
+
 [maturity]
 status = "implemented"
