@@ -27,6 +27,13 @@ sigmaos-seccomp record <pid> <profile>
 sigmaos-seccomp path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-session-isolation](https://github.com/AaryanSinghChauhan09/SigmaOS-session-isolation) — session isolation
