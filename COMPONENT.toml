@@ -2,15 +2,15 @@
 name = "SigmaOS-seccomp"
 description = "Seccomp syscall filter profile management"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 category = "security"
-provides = ["seccomp-profiles", "syscall-filters"]
-depends = []
 entrypoint = "sigmaos-seccomp"
 
 [contract]
-provides = ["sigmaos-seccomp"]
+provides = ["sigmaos-seccomp", "seccomp-profiles", "syscall-filters"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
